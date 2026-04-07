@@ -2,6 +2,10 @@
 
 A Python CLI tool that synchronizes firmware across Aruba AOS-CX switches via SSH. It connects to each switch, compares the primary and secondary image versions, copies the newer firmware to the older slot, and sets the default boot image to primary.
 
+## Why SSH?
+
+The AOS-CX REST API does not expose the `copy primary secondary` / `copy secondary primary` commands. Firmware slot synchronization can only be performed through the CLI, so this tool uses SSH via netmiko to automate it across a fleet.
+
 ## What it does
 
 1. Connects to each switch in your inventory via SSH
